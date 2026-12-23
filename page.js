@@ -16,7 +16,7 @@ const stopped=new Set(calm?['film','meet']:[]);
 const label=b=>{b.textContent=(stopped.has(b.dataset.for)?'Play':'Pause')+(b.dataset.for==='film'?' film':'')};
 const seen=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>on&&!stopped.has(v.id)?v.play().catch(()=>{}):v.pause()),{threshold:.15});
 all('video').forEach(v=>{if(stopped.has(v.id)){v.autoplay=false;v.pause()}seen.observe(v)});
-all('.pause').forEach(b=>{label(b);b.onclick=()=>{const v=$(b.dataset.for);if(stopped.delete(v.id))v.play().catch(()=>{});else{stopped.add(v.id);v.pause()}label(b)}});
+all('.pause[data-for]').forEach(b=>{label(b);b.onclick=()=>{const v=$(b.dataset.for);if(stopped.delete(v.id))v.play().catch(()=>{});else{stopped.add(v.id);v.pause()}label(b)}});
 
 // Services open one at a time.
 const jobs=all('.jobs li'),open=n=>jobs.forEach((l,i)=>{const on=i===n;l.classList.toggle('open',on);l.querySelector('button').setAttribute('aria-expanded',on)});
@@ -94,7 +94,7 @@ if(!calm){new IntersectionObserver(([e])=>{const was=live;live=e.isIntersecting;
 sign.onpointermove=e=>{const r=sign.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top};sign.onpointerleave=()=>{px=py=-999}}});
 
 // Opening: dots spell Liquid code, turn into a store page, then clear to show the film. Once per visit.
-const hero=document.querySelector('.hero .rise'),show=()=>hero.classList.remove('wait');let been=false;try{been=!!sessionStorage.getItem('seen');sessionStorage.setItem('seen',1)}catch(e){}
+const heads=document.querySelectorAll('header .rise'),show=()=>heads.forEach(h=>h.classList.remove('wait'));let been=false;try{been=!!sessionStorage.getItem('seen');sessionStorage.setItem('seen',1)}catch(e){}
 if(calm||been||scrollY>50||location.hash)show();
 else{
 const box=document.createElement('div');box.id='intro';box.innerHTML='<canvas aria-hidden="true"></canvas><button>Skip</button>';document.body.append(box);

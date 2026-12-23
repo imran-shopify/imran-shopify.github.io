@@ -4,7 +4,7 @@
 body{margin:0;background:var(--ink);color:var(--text);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,pre{margin:0}ul,ol{list-style:none;padding:0}a{color:inherit}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--lime);outline-offset:4px}
-h1,.big,.end h2{font-stretch:75%;font-weight:850;letter-spacing:-.02em;line-height:.94;text-wrap:balance}
+h1,.h1,.big,.end h2{font-stretch:75%;font-weight:850;letter-spacing:-.02em;line-height:.94;text-wrap:balance}
 .big{font-size:clamp(44px,7.6vw,112px);max-width:13ch}h3{font-size:clamp(24px,2.3vw,32px);line-height:1.08;letter-spacing:-.015em}
 section{position:relative;padding:clamp(80px,11vw,170px) max(4vw,18px)}.in{max-width:1320px;margin:auto}
 .lead{font-size:clamp(18px,1.6vw,22px);max-width:42ch}.note{color:var(--soft);max-width:60ch}
@@ -21,7 +21,7 @@ nav a{text-decoration:none;font-weight:650}nav span a{display:inline-flex;min-he
 .lens{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--p,0)*36px);transform:scale(calc(1 - var(--p,0)*.16))}
 .lens video{width:100%;height:100%;object-fit:cover;display:block}.lens::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0c0e80,#0b0c0e00 24%,#0b0c0e00 36%,#0b0c0ef2 97%);pointer-events:none}
 .hero{position:absolute;z-index:2;inset:auto max(4vw,18px) max(4.5vh,26px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.hero h1{font-size:clamp(48px,8vw,132px);max-width:12ch}.hero p{font-size:clamp(18px,1.6vw,23px);font-weight:500;margin-bottom:20px;max-width:30ch}
+.hero .h1{font-size:clamp(48px,8vw,132px);max-width:12ch}.hero div p{font-size:clamp(18px,1.6vw,23px);font-weight:500;margin-bottom:20px;max-width:30ch}
 .pause{position:absolute;z-index:3;right:max(3vw,16px);top:88px;min-height:44px;padding:0 16px;border:0;border-radius:24px;background:#0b0c0ec7;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
 
 /* Headlines rise word by word out of a mask */
@@ -81,3 +81,11 @@ html:not(.js) .jobs li>div{grid-template-rows:1fr;visibility:visible}
 .go{display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-end}.plain{background:none;border:2px solid #555963;color:var(--text)}.plain:hover{color:#0b0c0e;border-color:#fff}
 .social{display:flex;flex-wrap:wrap;gap:12px;padding:34px 0 26px}.social a{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 24px 0 18px;border:1px solid var(--line);border-radius:30px;text-decoration:none;font-weight:650;transition:background .25s,color .25s,transform .25s}.social a:hover{background:var(--lime);color:#0b0c0e;transform:translateY(-4px)}.social svg{width:24px;height:24px;flex:none}
 @media(max-width:860px){.go{justify-content:flex-start}}@media(max-width:600px){.social{display:grid;grid-template-columns:1fr 1fr}.social a{padding:0 14px}}
+.walk{height:680vh;position:relative}.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#11141d}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;z-index:2;left:max(4vw,18px);right:max(4vw,18px);opacity:0;pointer-events:none}.c0{bottom:max(6vh,30px);opacity:1}.view::before{content:"";position:absolute;z-index:1;inset:auto 0 0;height:60%;background:linear-gradient(#0b0c0e00,#0b0c0ecc);pointer-events:none}
+.cap h1{font-size:clamp(46px,7.2vw,118px);max-width:12ch}.c0 p{font-size:clamp(18px,1.5vw,22px);font-weight:500;max-width:36ch;margin:18px 0 20px}.c0 .btn{pointer-events:auto}
+.low{bottom:6vh;right:auto;background:#0b0c0ee0;border:1px solid var(--line);padding:18px 24px;border-radius:18px;max-width:min(420px,86vw)}.low h2{font-size:clamp(28px,3vw,44px);line-height:1}.low p{margin-top:8px;color:#d9d6cd}
+.bar{position:absolute;z-index:2;inset:auto 0 0;height:4px;background:#ffffff1c}.bar b{display:block;height:100%;background:var(--lime);transform-origin:left;transform:scaleX(0)}
+html:not(.nowalk).js .film,.nowalk .walk{display:none}html:not(.js) .walk{display:none}[data-walk][hidden]{display:none}
+@media(max-width:700px){.walk{height:560vh}}
+@media(max-width:700px){.c0{top:104px;bottom:34px;display:flex;flex-direction:column;align-items:flex-start}.cap h1{font-size:clamp(44px,13vw,64px)}.c0 p{margin-top:auto}}
