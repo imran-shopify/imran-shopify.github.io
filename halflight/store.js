@@ -1,0 +1,23 @@
+const goods=[
+{id:'wash',name:'First Water',kind:'Gel cleanser, 150 ml',at:'06:40',price:28,life:'wash',g:'linear-gradient(#a9b4e6,#f6c3bb 60%,#ffdcbb)',say:'A low-foam gel for skin that has just woken up. Rinses clean and leaves nothing tight.',in:[['Glycerin','Holds water in the skin while you wash.'],['Oat extract','Keeps the cleanse calm.'],['Mild coconut cleanser','Lifts oil without stripping.']]},
+{id:'dawn',name:'Dawn Drops',kind:'Vitamin C serum, 30 ml',at:'07:15',price:46,life:'cream',g:'linear-gradient(#ffc66e,#ffe0a8 60%,#fff1d6)',say:'Six drops, pressed in while your face is still damp. For tone that looks awake before you do.',in:[['Vitamin C','Brightens the look of tired skin.'],['Ferulic acid','Helps keep the vitamin C stable.'],['Squalane','A light oil that sinks in.']]},
+{id:'noon',name:'Noon Veil',kind:'Daily sunscreen, 50 ml',at:'12:30',price:34,life:'sun',g:'linear-gradient(#58aeea,#a8d6f3 60%,#e4f2f3)',say:'A clear fluid sunscreen that goes over makeup. No white cast, no shine, no excuse.',in:[['Broad-spectrum filters','Cover both UVA and UVB.'],['Niacinamide','Keeps midday shine down.'],['Aloe','Cools as it goes on.']]},
+{id:'dark',name:'Afterdark',kind:'Night cream, 50 ml',at:'22:15',price:52,life:'eye',g:'linear-gradient(#0d1033,#2b2a66 60%,#6b4a93)',say:'A dense cream for the hours your skin does its repairs. Put it on, turn the light off.',in:[['Ceramides','Support the skin barrier overnight.'],['Bakuchiol','A gentle alternative to retinol.'],['Shea butter','Seals everything in.']]}];
+const set={id:'set',name:'The full day',kind:'All four products',price:136,g:'linear-gradient(120deg,#ffd9b0,#f6b9b4,#8f9fdc)'};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],shots={};
+$('.view').insertAdjacentHTML('beforeend',goods.map(p=>`<div class="panel"><div><h2>${p.name}</h2><p>${p.say}</p></div><div class="buy"><span class="price">$${p.price}</span><button class="btn" data-add="${p.id}">Add to bag</button></div></div>`).join(''));
+$('#cards').innerHTML=goods.map(p=>`<article class="card"><div class="pic" style="--g:${p.g}"><span class="when"${p.id==='dark'?' style="color:#fff"':''}>${p.at}</span><img class="shot" data-shot="${p.id}" alt="${p.name}, ${p.kind}" hidden><img class="life" src="img/${p.life}.jpg" alt="" loading="lazy"></div><div class="row"><h3>${p.name}</h3><b>$${p.price}</b></div><p>${p.kind}</p><button class="btn" data-add="${p.id}">Add to bag</button></article>`).join('');
+$('#list').innerHTML=goods.map((p,i)=>`<details${i?'':' open'}><summary><span>${p.at}</span>${p.name}<i aria-hidden="true">+</i></summary><dl>${p.in.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></details>`).join('');
+// Bag
+let bag={};try{bag=JSON.parse(localStorage.getItem('halflight')||'{}')}catch(e){}
+const find=id=>id==='set'?set:goods.find(p=>p.id===id);
+const paint=()=>{const ids=Object.keys(bag).filter(id=>find(id)),n=ids.reduce((a,i)=>a+bag[i],0),sum=ids.reduce((a,i)=>a+bag[i]*find(i).price,0);
+$('#count').textContent=n;$('#sum').textContent='$'+sum;$('#shipmsg').textContent=sum>=60?'Shipping is free on this order.':`$${60-sum} away from free shipping`;$('.ship b').style.width=Math.min(100,sum/.6)+'%';$('#pay').disabled=!n;$('#note').textContent='';
+$('#lines').innerHTML=ids.length?ids.map(i=>{const p=find(i);return`<li><div class="th" style="--g:${p.g}">${shots[i]?`<img src="${shots[i]}" alt="">`:''}</div><div><b>${p.name}</b><br><span class="qty"><button data-less="${i}" aria-label="Remove one ${p.name}">-</button>${bag[i]}<button data-more="${i}" aria-label="Add one ${p.name}">+</button></span></div><b>$${p.price*bag[i]}</b></li>`}).join(''):'<li class="empty" style="display:block">Your bag is empty. Start with the hour your skin struggles most.</li>';
+try{localStorage.setItem('halflight',JSON.stringify(bag))}catch(e){}};
+let from;const drawer=$('.drawer'),open=on=>{document.body.classList.toggle('bagopen',on);drawer.inert=!on;drawer.setAttribute('aria-hidden',!on);if(on){from=document.activeElement;drawer.querySelector('button').focus()}else from?.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const d=e.target.closest('button,[data-close]')?.dataset;if(!d)return;
+if(d.add){bag[d.add]=(bag[d.add]||0)+1;paint();open(true)}else if(d.more){bag[d.more]++;paint()}else if(d.less){if(--bag[d.less]<1)delete bag[d.less];paint()}else if('open'in d)open(true);else if('close'in d)open(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+$('#pay').onclick=()=>$('#note').textContent='Checkout is off in this concept store.';
+paint();

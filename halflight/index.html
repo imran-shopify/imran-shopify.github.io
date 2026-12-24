@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halflight | Skincare that keeps time</title>
+<meta name="description" content="Four products, each made for one hour of the day. A concept store by Syed Imran.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6"></head><body>
+<header class="bar"><a class="logo" href="#top">Halflight</a><nav><a href="#shop">Shop</a><a href="#inside">Ingredients</a><a href="#set">The set</a></nav><button class="bag" data-open>Bag <b id="count">0</b></button></header>
+<main>
+<section class="day" id="top"><div class="view">
+<div class="sky" aria-hidden="true"><i class="sun"></i></div>
+<div class="clock" aria-hidden="true"><span></span><span></span><em>:</em><span></span><span></span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="panel open"><h1>Skin keeps time</h1><p>It wakes up dull, burns at noon and repairs itself after dark. We make one product for each of those hours.</p><a class="btn" href="#shop">Shop all four</a></div>
+</div></section>
+<section class="shop" id="shop"><h2>Four hours, four products</h2><div class="cards" id="cards"></div></section>
+<section class="skin"><div class="wide"><img src="img/drops.jpg" alt="Closed eye with water drops on the skin"><p>Nothing here asks for ten steps. Wash, treat, protect, rest.</p></div>
+<div class="duo"><figure><img src="img/cream.jpg" alt="Woman applying cream to her cheek" loading="lazy"></figure><div class="say"><h2>Made to feel like nothing</h2><p>Thin layers that sink in before the kettle boils. No fragrance, no shimmer, no film left on the pillow.</p><a class="btn" href="#inside">See what's inside</a></div><figure><img src="img/rest.jpg" alt="Portrait of a woman with her eyes closed" loading="lazy"></figure></div></section>
+<section class="inside" id="inside"><h2>What's inside</h2><div class="list" id="list"></div></section>
+<section class="set" id="set"><img id="setimg" src="img/light.jpg" alt="All four Halflight products together"><div><h2>The full day</h2><p>All four products, full size, in one box.</p><p class="price"><b>$136</b> <s>$160</s></p><button class="btn" data-add="set">Add the set to bag</button></div></section>
+</main>
+<footer><p class="logo big">Halflight</p><div><p>Concept store, designed and built by Syed Imran.</p><a class="btn" href="https://imran-shopify.github.io">Want a store like this?</a></div></footer>
+<div class="veil" data-close></div>
+<aside class="drawer" aria-label="Shopping bag" aria-hidden="true" inert><div class="top"><h2>Your bag</h2><button data-close aria-label="Close bag">Close</button></div><div class="ship"><p id="shipmsg"></p><i><b></b></i></div><ul id="lines"></ul><div class="foot"><p><span>Subtotal</span><b id="sum">$0</b></p><button class="btn" id="pay">Check out</button><p id="note" role="status"></p></div></aside>
+<script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script><script src="store.js?v=6"></script><script src="scene.js?v=6"></script>
+</body></html>
