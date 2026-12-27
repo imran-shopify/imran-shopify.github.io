@@ -1,0 +1,42 @@
+{const S=[['overpass','hoodies','Fashion','#00694b','#fff',80,58,37,1,.7],['tonn','headphones','Audio','#ff4b1f','#fff',66,50,0,3],['halflight','skincare','Skincare','#f5b7b1','#171a33',46,30,0,0],['lowflame','coffee','Coffee','#f3a63b','#3a1606',56,46,0,3],['vesper','rings','Jewellery','#4b0e22','#f6cfd0',66,48,25,0]];
+const h=document.querySelector('.hc'),pr=document.querySelector('#prod'),pk=document.querySelector('#picks'),w=document.querySelector('#what'),op=document.querySelector('#hopen'),bg=h.querySelector('.bgs i'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=-1,timer,auto=false,seen=true;
+pk.innerHTML=S.map(s=>`<button type="button" aria-pressed="false" style="--pb:${s[3]};--pt:${s[4]}"><img src="top/${s[0]}.webp" alt="">${s[2]}</button>`).join('');const B=[...pk.children];
+const H=s=>innerWidth<=700?s[6]*.62+'vh':`min(${s[5]}vh,${s[5]*.72}vw)`;
+const L1=h.querySelector('.l1'),fit=()=>{L1.style.setProperty('--f',1);const m=innerWidth*(innerWidth>700&&S[cur]?.[9]||.92),q=L1.offsetWidth;if(q>m)L1.style.setProperty('--f',(m/q).toFixed(3))};document.fonts.ready.then(()=>fit());const go=n=>{if(n===cur)return;const s=S[n],first=cur<0;cur=n;B.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));pr.querySelectorAll('img').forEach(i=>{if(i.classList.contains('out'))return i.remove();i.className='out';if(calm)i.remove();else setTimeout(()=>i.remove(),520)});
+const im=new Image();im.src=`top/${s[0]}.webp`;im.alt='';im.style.setProperty('--h',H(s));if(innerWidth>700)im.style.margin=`${s[8]}vh 0 0 ${s[7]}vw`;if(!calm)im.className='in';pr.append(im);w.textContent=s[1];fit();w.classList.remove('sw');void w.offsetWidth;if(!calm&&!first)w.classList.add('sw');op.href=s[0]+'/';h.style.setProperty('--t',s[4]);
+if(first||calm){h.style.setProperty('--b',s[3])}else{const r=B[n].getBoundingClientRect(),q=h.getBoundingClientRect(),x=r.left+r.width/2-q.left,y=r.top+r.height/2-q.top;bg.style.background=s[3];const a=bg.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${Math.hypot(q.width,q.height)}px at ${x}px ${y}px)`}],{duration:850,easing:'cubic-bezier(.6,0,.2,1)'});a.onfinish=()=>{if(cur===n)h.style.setProperty('--b',s[3])}}
+clearTimeout(timer);if(auto&&seen)timer=setTimeout(()=>go((cur+1)%S.length),5200)};
+B.forEach((b,i)=>b.onclick=()=>{auto=false;h.classList.remove('auto');go(i)});h.classList.toggle('auto',auto);S.slice(1).forEach(s=>new Image().src=`top/${s[0]}.webp`);go(0);
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;clearTimeout(timer);if(seen&&auto)timer=setTimeout(()=>go((cur+1)%S.length),5200)}).observe(h);
+addEventListener('resize',()=>{fit();const i=pr.querySelector('img:last-child');i&&i.style.setProperty('--h',H(S[cur]))});
+if(!calm){let x=0,y=0,tx=0,ty=0,on=0;const mv=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;const s=scrollY;pr.style.transform=`translate(${x*46}px,${y*30-s*.28}px) rotate(${x*5}deg)`;h.querySelector('.l1').style.transform=`translateX(${-x*18-s*.35}px)`;h.querySelector('.l2').style.transform=`translateX(${-x*18+s*.35}px)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.002)requestAnimationFrame(mv);else on=0},kick=()=>{if(!on){on=1;requestAnimationFrame(mv)}};
+h.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;kick()}});addEventListener('scroll',()=>{if(scrollY<innerHeight*1.2)kick()},{passive:true})}}
+{const $=q=>document.querySelector(q),a=$('.abt'),nav=$('nav'),bg=nav.querySelector('.bg'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,l=0,h=1)=>Math.max(l,Math.min(h,x)),ez=t=>t*t*(3-2*t);
+const shut=()=>{nav.classList.remove('on');bg.setAttribute('aria-expanded',false)};bg.onclick=()=>bg.setAttribute('aria-expanded',nav.classList.toggle('on'));nav.querySelectorAll('a').forEach(x=>x.addEventListener('click',shut));addEventListener('keydown',e=>e.key==='Escape'&&shut());document.addEventListener('click',e=>nav.contains(e.target)||shut());
+if(!calm){const ps=[...a.querySelectorAll('.atx p')];ps.forEach(p=>p.innerHTML=p.textContent.split(' ').map(w=>`<i>${w}</i>`).join(' '));const ws=[...a.querySelectorAll('.atx i')],set=(k,v)=>a.style.setProperty(k,typeof v==='number'?v.toFixed(3):v);
+const draw=()=>{const r=a.getBoundingClientRect(),H=innerHeight;if(r.bottom<-100||r.top>H+100)return;let t,s;
+if(innerWidth>860){const p=cl(-r.top/(r.height-H)),m=ez(cl((p-.34)/.2));set('--o',ez(cl((p+.02)/.3)));set('--m',m);set('--v',m>.02?'visible':'hidden');t=cl((p-.46)/.36);s=cl((p-.82)/.12)}
+else{set('--o',ez(cl((H*.95-r.top)/(H*.7))));const q=a.querySelector('.atx').getBoundingClientRect(),g=a.querySelector('.asg').getBoundingClientRect();t=cl((H*.88-q.top)/(q.height+H*.25));s=cl((H*.92-g.top)/(H*.25))}
+set('--s',s);ws.forEach((w,i)=>w.style.setProperty('--a',cl(t*ws.length*1.06-i,.22).toFixed(2)))};
+let due;addEventListener('scroll',()=>{due=due||requestAnimationFrame(()=>{due=0;draw()})},{passive:true});addEventListener('resize',draw);draw()}
+/* land on the open portrait, not the empty start */
+const spot=()=>a.getBoundingClientRect().top+scrollY+(innerWidth>860&&!calm?(a.offsetHeight-innerHeight)*.96:0);
+/* pictures above may load while scrolling, so check the landing twice */
+const go=e=>{e?.preventDefault();const how=calm?'auto':'smooth';scrollTo({top:spot(),behavior:how});let n=0;const fix=()=>{if(n++<3&&Math.abs(spot()-scrollY)>30){scrollTo({top:spot(),behavior:how});addEventListener('scrollend',fix,{once:true})}};addEventListener('scrollend',fix,{once:true})};document.querySelectorAll('a[href="#about"]').forEach(x=>x.addEventListener('click',go));if(location.hash==='#about')addEventListener('load',()=>setTimeout(go,300))}
+
+{const st=document.querySelector('.dst'),sec=document.querySelector('.demos'),A=[...st.children],N=A.length,nm=document.querySelector('.dnm'),ct=document.querySelector('.dar span'),dt=document.querySelector('.ddt'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let c=0,t,auto=!calm,seen=false,over=false;
+dt.innerHTML=A.map((a,i)=>`<button type="button" aria-label="Show ${a.dataset.nm}"></button>`).join('');const D=[...dt.children];
+const put=(k=0)=>A.forEach((a,i)=>{let d=((i-c)%N+N)%N;if(d>N/2)d-=N;const e=d+k,v=Math.abs(e),s=Math.sign(e),m=Math.min(v,1);
+a.style.cssText=`--c:${a.dataset.c};--x:${s*(m*56+Math.max(v-1,0)*22)}%;--z:${-m*260-Math.max(v-1,0)*160}px;--r:${-s*m*38}deg;--op:${v>2.6?0:1};--vi:${v>2.6?'hidden':'visible'};--sh:${Math.min(.62,v*.36)};--q:${d*5}deg;z-index:${20-Math.round(v*2)}`;
+if(Math.abs(d)<4){const g=a.firstElementChild;if(!g.src)g.src=g.dataset.src}});
+const arm=()=>{clearTimeout(t);if(auto&&seen&&!over)t=setTimeout(()=>go(c+1),3800)};
+const go=(n,by)=>{if(by)auto=false;c=(n%N+N)%N;put();const a=A[c];A.forEach((x,i)=>{x.setAttribute('aria-current',i===c);x.tabIndex=i===c?0:-1});D.forEach((x,i)=>x.setAttribute('aria-current',i===c));ct.textContent=`${c+1} / ${N}`;nm.innerHTML=`<b>${a.dataset.nm}</b><p>${a.dataset.t}</p>`;nm.classList.remove('sw');void nm.offsetWidth;nm.classList.add('sw');sec.style.setProperty('--dc',a.dataset.c);arm()};
+document.querySelector('.dpv').onclick=()=>go(c-1,1);document.querySelector('.dnx').onclick=()=>go(c+1,1);D.forEach((b,i)=>b.onclick=()=>go(i,1));
+sec.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();go(c+k,1)}});
+let x0=null,dx=0,mv=false;st.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;dx=0;mv=false});
+addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;if(!mv&&Math.abs(dx)>8){mv=true;st.classList.add('drag')}if(mv)put(Math.max(-1.2,Math.min(1.2,dx/(st.offsetWidth*.45))))});
+const up=()=>{if(x0===null)return;x0=null;st.classList.remove('drag');if(mv)go(c+(dx<-45?1:dx>45?-1:0),1)};addEventListener('pointerup',up);addEventListener('pointercancel',up);st.addEventListener('dragstart',e=>e.preventDefault());
+/* a side card comes to the front first, the front card opens */
+st.addEventListener('click',e=>{const a=e.target.closest('a');if(mv){e.preventDefault();mv=false;return}if(a&&A.indexOf(a)!==c){e.preventDefault();go(A.indexOf(a),1)}});
+sec.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){over=true;clearTimeout(t)}});sec.addEventListener('pointerleave',()=>{over=false;arm()});
+if(!calm)st.classList.add('wait');new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)st.classList.remove('wait');arm()},{threshold:.3}).observe(st);go(0)}

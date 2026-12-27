@@ -58,7 +58,7 @@ const through=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.hei
 let slide=0;
 const size=()=>{root.classList.toggle('flat',innerWidth<=860);shelf.style.transform='';slide=0;if(innerWidth>860){slide=Math.max(0,shelf.scrollWidth-innerWidth);wall.style.height=innerHeight+slide+'px'}else wall.style.height='';draw()};
 const draw=()=>{
- if(near(film))lens.style.setProperty('--p',through(film).toFixed(4));
+ if(film&&near(film))lens.style.setProperty('--p',through(film).toFixed(4));
  if(near(band)){const r=band.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height),a=$('rowa'),b=$('rowb');a.style.transform=`translateX(${-p*Math.max(0,a.offsetWidth-innerWidth*.7)}px)`;b.style.transform=`translateX(${-(1-p)*Math.max(0,b.offsetWidth-innerWidth*.7)}px)`}
  if(near(say)){const r=say.getBoundingClientRect(),p=clamp((innerHeight*.82-r.top)/(r.height+innerHeight*.32));lit.forEach((w,i)=>w.style.setProperty('--o',clamp(p*lit.length*1.08-i,.2,1).toFixed(2)))}
  if(near(build))write(clamp(through(build)*1.22-.04));
@@ -94,7 +94,7 @@ if(!calm){new IntersectionObserver(([e])=>{const was=live;live=e.isIntersecting;
 sign.onpointermove=e=>{const r=sign.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top};sign.onpointerleave=()=>{px=py=-999}}});
 
 // Opening: dots spell Liquid code, turn into a store page, then clear to show the film. Once per visit.
-const heads=document.querySelectorAll('header .rise'),show=()=>heads.forEach(h=>h.classList.remove('wait'));let been=false;try{been=!!sessionStorage.getItem('seen');sessionStorage.setItem('seen',1)}catch(e){}
+const heads=document.querySelectorAll('header .rise'),show=()=>heads.forEach(h=>h.classList.remove('wait'));let been=true;try{been=true||!!sessionStorage.getItem('seen');sessionStorage.setItem('seen',1)}catch(e){}
 if(calm||been||scrollY>50||location.hash)show();
 else{
 const box=document.createElement('div');box.id='intro';box.innerHTML='<canvas aria-hidden="true"></canvas><button>Skip</button>';document.body.append(box);
