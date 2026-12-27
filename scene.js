@@ -82,7 +82,7 @@ box(3.6,.95,.9,wine,0,.48,-16.6);box(3.8,.08,1.05,cream,0,.99,-16.6);for(let i=0
 box(.95,.03,.62,M('#9a9da6'),0,1.05,-16.5);box(.8,.005,.3,M('#2b2e35'),0,1.07,-16.58);
 const lap=new T.Group();box(.95,.62,.03,M('#15171b'),0,.31,-.02,lap);add(new T.PlaneGeometry(.89,.56),glow(new T.Color('#0b0c0e').convertSRGBToLinear()),0,.31,.002,lap);lap.position.set(0,1.06,-16.82);S.add(lap);
 cyl(.09,.07,.16,cream,1,1.11,-16.5);cyl(.12,.1,.24,hot,-1.2,1.15,-16.6);add(new T.IcosahedronGeometry(.22,1),M('#3f5a34'),-1.2,1.42,-16.6);
-const backTex=()=>paint(1500,225,(g,w,h)=>{g.fillStyle='#c8f53c';g.textAlign='center';g.textBaseline='middle';g.font='900 120px '+face;g.fillText('14 stores built',w/2,h/2)});
+const backTex=()=>paint(1500,225,(g,w,h)=>{g.fillStyle='#c8f53c';g.textAlign='center';g.textBaseline='middle';g.font='900 120px '+face;g.fillText('Shopify stores',w/2,h/2)});
 const back=add(new T.PlaneGeometry(6,.9),new T.MeshBasicMaterial({transparent:true,map:backTex()}),0,3,-18.48);back.castShadow=false;
 
 document.fonts&&document.fonts.load('900 60px Archivo').then(()=>{sign.material.map=signTex();back.material.map=backTex();dirty=true}).catch(()=>{});
