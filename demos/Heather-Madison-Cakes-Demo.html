@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heather Madison Cakes | Custom Cakes and Cupcakes in San Antonio, TX</title>
+<meta name="description" content="Custom cakes, cupcakes, heart cakes, sheet cakes and cookie cakes from a home bakery in San Antonio, TX. Get a quote in one simple form.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#fff8f0;--paper:#fffdf9;--cherry:#a4133c;--cherry2:#c9184a;--blush:#ffe3ec;--pink:#ffb3c6;--cocoa:#3d2314;--muted:#7c5a4a;--gold:#c98a2d;--line:#f3d9c8}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--cocoa);background:var(--cream);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,.logo{font-family:Georgia,'Times New Roman',serif;line-height:1.12;font-weight:600}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.topbar{background:var(--cocoa);color:#ffe9d6;text-align:center;padding:9px 16px;font-size:13px;letter-spacing:.05em}
+.topbar b{color:var(--pink)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,240,.95);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 5vw;border-bottom:1px solid var(--line)}
+.logo{font-size:23px}.logo span{color:var(--cherry)}
+.logo small{display:block;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+nav{display:flex;gap:24px;font-size:14px;font-weight:700}
+nav a:hover{color:var(--cherry)}
+.btn{display:inline-block;background:var(--cherry);color:#fff;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:700;border:2px solid var(--cherry);cursor:pointer;transition:.25s;text-align:center}
+.btn:hover{background:var(--cherry2);transform:translateY(-2px);box-shadow:0 12px 24px rgba(164,19,60,.25)}
+.btn.light{background:transparent;color:var(--cherry)}
+.btn.light:hover{background:var(--blush);box-shadow:none}
+.btn.small{padding:10px 20px;font-size:14px}
+/* Hero */
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:86vh;background:radial-gradient(circle at 85% 15%,#ffd6e0 0,transparent 34%),radial-gradient(circle at 8% 90%,#ffe8c9 0,transparent 30%),linear-gradient(125deg,#fff8f0,#ffeef3);overflow:hidden}
+.hero-copy{padding:64px 5vw;position:relative;z-index:2}
+.eyebrow{letter-spacing:.3em;font-size:12px;font-weight:700;color:var(--cherry);text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(42px,6vw,72px);margin-bottom:20px}
+h1 em{color:var(--cherry);font-style:italic}
+.hero-copy p{font-size:18px;color:var(--muted);max-width:540px;margin-bottom:28px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.hero-points{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.hero-points span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.hero-points i{color:var(--cherry);font-style:normal;margin-right:6px}
+/* Stacking cake */
+.cake-stage{position:relative;min-height:520px;display:flex;align-items:flex-end;justify-content:center;padding:40px 20px 56px}
+.cake-wrap{position:relative;width:min(380px,82vw)}
+.candles{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translateX(-50%);display:flex;gap:34px;z-index:5}
+.candle{width:10px;height:58px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 7px,var(--pink) 7px 14px);position:relative;animation:drop .7s cubic-bezier(.2,1.6,.4,1) both}
+.candle:nth-child(2){animation-delay:.85s}.candle:nth-child(1){animation-delay:.95s}.candle:nth-child(3){animation-delay:1.05s}
+.flame{position:absolute;left:50%;top:-20px;width:14px;height:20px;transform:translateX(-50%);background:radial-gradient(circle at 50% 75%,#fff3b0,#ffb703 55%,#fb8500);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform-origin:50% 100%;animation:flicker .5s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:translateX(-52%) rotate(-4deg) scale(1)}to{transform:translateX(-48%) rotate(4deg) scale(1.12)}}
+.tier{margin:0 auto;position:relative;border-radius:14px 14px 8px 8px;box-shadow:inset 0 -14px 0 rgba(61,35,20,.08),0 14px 24px rgba(164,19,60,.14);animation:drop .8s cubic-bezier(.2,1.45,.4,1) both}
+.tier:before{content:"";position:absolute;left:0;right:0;top:0;height:34px;border-radius:14px 14px 0 0;background:radial-gradient(circle at 12% 100%,#fff 16px,transparent 17px),radial-gradient(circle at 34% 100%,#fff 22px,transparent 23px),radial-gradient(circle at 58% 100%,#fff 15px,transparent 16px),radial-gradient(circle at 80% 100%,#fff 20px,transparent 21px),linear-gradient(#fff,#fff);background-size:100% 34px;background-repeat:no-repeat}
+.tier.top{width:52%;height:104px;background:linear-gradient(#ffb3c6,#ff8fab);z-index:3;animation-delay:.55s}
+.tier.mid{width:76%;height:118px;background:linear-gradient(#fff1f2,#ffd6e0);z-index:2;animation-delay:.3s;margin-top:-4px}
+.tier.base{width:100%;height:132px;background:linear-gradient(#a4133c,#800f2e);z-index:1;animation-delay:.05s;margin-top:-4px}
+.tier.base:before{background:radial-gradient(circle at 12% 100%,#ffe3ec 16px,transparent 17px),radial-gradient(circle at 34% 100%,#ffe3ec 22px,transparent 23px),radial-gradient(circle at 58% 100%,#ffe3ec 15px,transparent 16px),radial-gradient(circle at 80% 100%,#ffe3ec 20px,transparent 21px),linear-gradient(#ffe3ec,#ffe3ec);background-size:100% 34px;background-repeat:no-repeat}
+@keyframes drop{from{opacity:0;transform:translateY(-90px)}to{opacity:1;transform:translateY(0)}}
+.cherries{position:absolute;left:0;right:0;top:8px;display:flex;justify-content:center;gap:26px;z-index:4}
+.cherry{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8fab,#c9184a 55%,#800f2e);position:relative;animation:pop .5s cubic-bezier(.2,1.8,.4,1) both}
+.cherry:before{content:"";position:absolute;left:11px;top:-13px;width:14px;height:14px;border-top:3px solid #386641;border-radius:50%;transform:rotate(24deg)}
+.cherry:nth-child(1){animation-delay:1.15s}.cherry:nth-child(2){animation-delay:1.28s}.cherry:nth-child(3){animation-delay:1.41s}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.sprinkle{position:absolute;width:16px;height:5px;border-radius:99px;opacity:.85;animation:floaty 3.4s ease-in-out infinite alternate}
+@keyframes floaty{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(-16px) rotate(var(--r))}}
+.plate{width:112%;height:22px;margin:8px 0 0 -6%;background:linear-gradient(#fff,#f3d9c8);border-radius:50%;box-shadow:0 18px 28px rgba(61,35,20,.18)}
+.stand{width:26px;height:44px;margin:0 auto;background:linear-gradient(90deg,#e9c46a,#c98a2d,#e9c46a)}
+.stand-base{width:150px;height:14px;margin:0 auto;background:var(--gold);border-radius:50%}
+.cake-note{position:absolute;right:4vw;bottom:34px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:13px;font-weight:700;box-shadow:0 14px 30px rgba(61,35,20,.12);animation:pop .6s 1.5s both}
+.cake-note span{display:block;color:var(--cherry)}
+/* Sections */
+section{padding:84px 5vw}
+.wrap{max-width:1180px;margin:0 auto}
+.sec-head{max-width:680px;margin-bottom:42px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+h2 em{color:var(--cherry)}
+.sec-head p{color:var(--muted);font-size:17px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* Gallery */
+.gallery{background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.3s;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(164,19,60,.16);border-color:var(--pink)}
+.card .art{height:190px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#fff,#ffe3ec)}
+.card:nth-child(even) .art{background:radial-gradient(circle at 50% 30%,#fff,#ffecd2)}
+.card .art svg{height:150px;width:auto;transition:.35s}
+.card:hover .art svg{transform:scale(1.07) rotate(-1.5deg)}
+.card .body{padding:20px 22px 24px}
+.card h3{font-size:23px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.tag{display:inline-block;background:var(--blush);color:var(--cherry);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 11px}
+.card .pick{float:right;color:var(--cherry);font-weight:700;font-size:14px;margin-top:5px}
+/* Pop-up strip */
+.popup{background:linear-gradient(120deg,var(--cherry),#800f2e);color:#fff}
+.popup .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.popup h2 em{color:var(--pink)}
+.popup p{color:#ffd6e0;font-size:17px;max-width:520px}
+.price-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.price-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:26px;text-align:center}
+.price-card .amount{font-family:Georgia,serif;font-size:46px;line-height:1}
+.price-card .item{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin-top:8px;color:#ffd6e0}
+.popup .fine{font-size:13px;margin-top:16px;color:#ffb3c6}
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;position:relative}
+.step .num{width:46px;height:46px;border-radius:50%;background:var(--cherry);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:22px;margin-bottom:16px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+.lead-note{margin-top:26px;background:var(--blush);border-radius:18px;padding:20px 24px;font-size:16px}
+.lead-note b{color:var(--cherry)}
+/* Quote form */
+.quote{background:linear-gradient(160deg,#fff1f2,#fff8f0)}
+.quote-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+form{background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px;box-shadow:0 24px 50px rgba(164,19,60,.1)}
+.field{margin-bottom:20px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+label span{color:var(--muted);font-weight:400}
+input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;font:inherit;font-size:15px;background:var(--paper);color:var(--cocoa)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pink);border-color:var(--cherry2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--pink)}
+.chip.on{background:var(--cherry);border-color:var(--cherry);color:#fff}
+input[type=range]{padding:0;accent-color:var(--cherry);height:34px}
+.servings-out{color:var(--cherry);font-weight:700}
+.summary{position:sticky;top:96px;background:var(--cocoa);color:#fff3e4;border-radius:26px;padding:30px}
+.summary h3{font-size:25px;margin-bottom:6px}
+.summary .sub{color:#e8c9b8;font-size:14px;margin-bottom:20px}
+.summary ul{list-style:none;margin-bottom:22px}
+.summary li{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px dashed rgba(255,227,236,.3);font-size:14px}
+.summary li b{text-align:right;color:#fff;max-width:60%}
+.summary .btn{width:100%;margin-bottom:12px}
+.summary .btn.light{color:#ffd6e0;border-color:#ffd6e0}
+.summary .btn.light:hover{background:rgba(255,255,255,.1)}
+.form-msg{display:none;margin-top:16px;background:var(--blush);border-radius:14px;padding:15px 17px;font-size:14px}
+.form-msg.show{display:block}
+/* FAQ */
+.faq-list{max-width:820px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px 24px;margin-bottom:13px}
+summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--cherry);font-size:22px;line-height:1}
+details[open] summary:after{content:"-"}
+details p{color:var(--muted);margin-top:11px;font-size:15px}
+/* Footer */
+.cta{background:radial-gradient(circle at 50% 0,#ffd6e0,transparent 55%),var(--paper);text-align:center}
+.cta p{color:var(--muted);max-width:560px;margin:0 auto 28px;font-size:17px}
+footer{background:var(--cocoa);color:#e8c9b8;padding:52px 5vw 34px;text-align:center}
+footer .logo{color:#fff;margin-bottom:12px}
+footer a{color:var(--pink);font-weight:700}
+footer .fine{font-size:12px;color:#b98d76;margin-top:24px}
+@media(max-width:900px){
+ nav{display:none}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero-copy{padding:48px 6vw 8px;text-align:center}
+ .hero-copy p{margin-left:auto;margin-right:auto}
+ .hero-btns,.hero-points{justify-content:center}
+ .cake-stage{min-height:460px;padding-top:96px}
+ .grid{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .popup .wrap,.quote-grid{grid-template-columns:1fr}
+ .summary{position:static}
+ section{padding:62px 6vw}
+}
+@media(max-width:560px){
+ .grid,.steps,.two,.price-cards{grid-template-columns:1fr}
+ form{padding:24px 20px}
+ .cake-note{right:12px;bottom:12px}
+ header .btn{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><b>Demo concept</b> &nbsp; A website idea prepared for Heather Madison Cakes. Not a live store yet.</div>
+<header>
+  <a class="logo" href="#top">Heather Madison <span>Cakes</span><small>San Antonio, Texas</small></a>
+  <nav>
+    <a href="#styles">Cake styles</a>
+    <a href="#how">How to order</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://www.instagram.com/heathermadisoncakes/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <a class="btn small" href="#quote">Get a quote</a>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Home bakery in San Antonio, TX</div>
+    <h1>Your party. Your cake. <em>Made just for you.</em></h1>
+    <p>Custom cakes and cupcakes by Heather Madison. Heart cakes, sheet cakes, cookie cakes and more. Tell us your date and your idea. Get your quote in one simple step.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#quote">Start my quote</a>
+      <a class="btn light" href="#styles">See cake styles</a>
+    </div>
+    <div class="hero-points">
+      <span><i>&#10003;</i>Custom cakes</span>
+      <span><i>&#10003;</i>Cupcakes</span>
+      <span><i>&#10003;</i>Pickup in San Antonio</span>
+    </div>
+  </div>
+  <div class="cake-stage" aria-hidden="true">
+    <span class="sprinkle" style="--r:24deg;left:12%;top:16%;background:#c9184a"></span>
+    <span class="sprinkle" style="--r:-30deg;left:20%;top:34%;background:#c98a2d;animation-delay:.6s"></span>
+    <span class="sprinkle" style="--r:50deg;right:14%;top:20%;background:#ff8fab;animation-delay:1s"></span>
+    <span class="sprinkle" style="--r:-18deg;right:20%;top:42%;background:#386641;animation-delay:.3s"></span>
+    <span class="sprinkle" style="--r:70deg;left:8%;top:56%;background:#ffb703;animation-delay:1.3s"></span>
+    <div class="cake-wrap">
+      <div class="candles">
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+      </div>
+      <div class="tier top"><div class="cherries"><span class="cherry"></span><span class="cherry"></span><span class="cherry"></span></div></div>
+      <div class="tier mid"></div>
+      <div class="tier base"></div>
+      <div class="plate"></div><div class="stand"></div><div class="stand-base"></div>
+    </div>
+    <div class="cake-note">No more DM back and forth.<span>One form. One quote.</span></div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery" id="styles">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Cake styles</div>
+      <h2>Pick a style. <em>Make it yours.</em></h2>
+      <p>Every cake is made to order. Tap a style to add it to your quote form. Your colours, your theme, your words on top.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal" role="button" tabindex="0" data-style="Heart cake" aria-label="Pick Heart cake for my quote">
+        <div class="art"><svg viewBox="0 0 200 160" role="img" aria-label="Heart cake illustration"><path d="M100 142 C40 104 22 76 22 52 C22 30 38 16 58 16 C76 16 92 28 100 44 C108 28 124 16 142 16 C162 16 178 30 178 52 C178 76 160 104 100 142Z" fill="#ff8fab"/><path d="M100 128 C52 96 36 74 36 54 C36 39 46 29 59 29 C74 29 92 42 100 58 C108 42 126 29 141 29 C154 29 164 39 164 54 C164 74 148 96 100 128Z" fill="#fff1f2"/><circle cx="66" cy="52" r="8" fill="#c9184a"/><circle cx="134" cy="52" r="8" fill="#c9184a"/><circle cx="100" cy="86" r="8" fill="#c9184a"/></svg></div>
+        <div class="body"><h3>Heart cakes</h3><p>Sweet, bold and made for photos. A favourite for birthdays and anniversaries.</p><span class="tag">Quote by design</span><span class="pick">Pick this &rarr;</span></div>
+      </div>
+      <div class="card reveal" role="button" tabindex="0" data-style="Sheet cake" aria-label="Pick Sheet cake for my quote">
+        <div class="art"><svg viewBox="0 0 200 160" role="img" aria-label="Sheet cake illustration"><rect x="22" y="66" width="156" height="58" rx="10" fill="#a4133c"/><rect x="22" y="52" width="156" height="30" rx="10" fill="#fff1f2"/><circle cx="48" cy="66" r="8" fill="#c9184a"/><circle cx="84" cy="66" r="8" fill="#ff8fab"/><circle cx="120" cy="66" r="8" fill="#c9184a"/><circle cx="154" cy="66" r="8" fill="#ff8fab"/><rect x="64" y="18" width="7" height="30" rx="3" fill="#ffb3c6"/><rect x="98" y="18" width="7" height="30" rx="3" fill="#ffb3c6"/><rect x="132" y="18" width="7" height="30" rx="3" fill="#ffb3c6"/><ellipse cx="67" cy="13" rx="6" ry="9" fill="#ffb703"/><ellipse cx="101" cy="13" rx="6" ry="9" fill="#ffb703"/><ellipse cx="135" cy="13" rx="6" ry="9" fill="#ffb703"/></svg></div>
+        <div class="body"><h3>Sheet cakes</h3><p>Big, easy to share and full of colour. Great for school, work and family parties.</p><span class="tag">Quote by size</span><span class="pick">Pick this &rarr;</span></div>
+      </div>
+      <div class="card reveal" role="button" tabindex="0" data-style="Cupcakes" aria-label="Pick Cupcakes for my quote">
+        <div class="art"><svg viewBox="0 0 200 160" role="img" aria-label="Cupcakes illustration"><g><path d="M38 84h52l-7 58H45Z" fill="#c9184a"/><path d="M48 84l4 58M64 84v58M80 84l-4 58" stroke="#800f2e" stroke-width="4"/><circle cx="64" cy="66" r="27" fill="#fff1f2"/><circle cx="64" cy="46" r="18" fill="#ffb3c6"/><circle cx="64" cy="30" r="9" fill="#c9184a"/></g><g><path d="M112 92h52l-7 50h-38Z" fill="#c98a2d"/><path d="M122 92l4 50M138 92v50M154 92l-4 50" stroke="#8a5a16" stroke-width="4"/><circle cx="138" cy="76" r="24" fill="#ffe3ec"/><circle cx="138" cy="58" r="16" fill="#fff1f2"/><circle cx="138" cy="42" r="8" fill="#c9184a"/></g></svg></div>
+        <div class="body"><h3>Cupcakes</h3><p>Easy to serve. Easy to love. Match them to your cake or your party colours.</p><span class="tag">Quote by amount</span><span class="pick">Pick this &rarr;</span></div>
+      </div>
+      <div class="card reveal" role="button" tabindex="0" data-style="Cookie cake" aria-label="Pick Cookie cake for my quote">
+        <div class="art"><svg viewBox="0 0 200 160" role="img" aria-label="Cookie cake illustration"><circle cx="100" cy="80" r="62" fill="#d9a05b"/><circle cx="100" cy="80" r="62" fill="none" stroke="#fff1f2" stroke-width="10" stroke-dasharray="4 14" stroke-linecap="round"/><circle cx="72" cy="58" r="8" fill="#5c3317"/><circle cx="122" cy="50" r="7" fill="#5c3317"/><circle cx="132" cy="96" r="8" fill="#5c3317"/><circle cx="82" cy="106" r="7" fill="#5c3317"/><circle cx="102" cy="78" r="6" fill="#5c3317"/><path d="M58 84q42-26 84 0" stroke="#c9184a" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="body"><h3>Cookie cakes</h3><p>A giant cookie with your message on top. Fun for kids and cookie fans.</p><span class="tag">Quote by design</span><span class="pick">Pick this &rarr;</span></div>
+      </div>
+      <div class="card reveal" role="button" tabindex="0" data-style="Two tier cake" aria-label="Pick Two tier cake for my quote">
+        <div class="art"><svg viewBox="0 0 200 160" role="img" aria-label="Two tier cake illustration"><rect x="62" y="34" width="76" height="46" rx="8" fill="#ffb3c6"/><rect x="62" y="34" width="76" height="18" rx="8" fill="#fff"/><rect x="38" y="82" width="124" height="56" rx="8" fill="#a4133c"/><rect x="38" y="82" width="124" height="20" rx="8" fill="#ffe3ec"/><circle cx="84" cy="30" r="9" fill="#c9184a"/><circle cx="116" cy="30" r="9" fill="#c9184a"/><circle cx="64" cy="118" r="5" fill="#ffd6e0"/><circle cx="100" cy="124" r="5" fill="#ffd6e0"/><circle cx="136" cy="118" r="5" fill="#ffd6e0"/></svg></div>
+        <div class="body"><h3>Two tier cakes</h3><p>Tall, pretty and full of detail. Made for big days and big photos.</p><span class="tag">Quote by design</span><span class="pick">Pick this &rarr;</span></div>
+      </div>
+      <div class="card reveal" role="button" tabindex="0" data-style="Custom theme cake" aria-label="Pick Custom theme cake for my quote">
+        <div class="art"><svg viewBox="0 0 200 160" role="img" aria-label="Bow cake illustration"><rect x="52" y="52" width="96" height="88" rx="10" fill="#fff1f2"/><rect x="92" y="52" width="16" height="88" fill="#ffb3c6"/><path d="M100 50 C70 18 40 26 44 46 C47 63 78 62 100 50 C122 62 153 63 156 46 C160 26 130 18 100 50Z" fill="#ff8fab"/><circle cx="100" cy="50" r="10" fill="#c9184a"/><circle cx="70" cy="92" r="6" fill="#c98a2d"/><circle cx="130" cy="92" r="6" fill="#386641"/><circle cx="70" cy="118" r="6" fill="#7b2cbf"/><circle cx="130" cy="118" r="6" fill="#c9184a"/></svg></div>
+        <div class="body"><h3>Bows, bling and themes</h3><p>Have a photo or a wild idea? Send it in. We will shape it into a cake.</p><span class="tag">Quote by design</span><span class="pick">Pick this &rarr;</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POP-UP -->
+<section class="popup">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" style="color:#ffb3c6">Pop-up favourites</div>
+      <h2>Small treats. <em>Big smiles.</em></h2>
+      <p>Find Heather at local pop-ups for cookies and mini cakes. Follow on Instagram to see where the next pop-up will be.</p>
+      <p class="fine">Pop-up prices shown from recent event signage. Availability can change by event.</p>
+    </div>
+    <div class="price-cards reveal">
+      <div class="price-card"><div class="amount">$5</div><div class="item">Cookies</div></div>
+      <div class="price-card"><div class="amount">$10</div><div class="item">Mini cakes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <div class="eyebrow">How ordering works</div>
+      <h2>From idea to pickup. <em>Four easy steps.</em></h2>
+      <p>No long DM threads. No lost details. One form holds it all.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>Tell us the plan</h3><p>Your date, your occasion and how many people. Add your design idea.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Get your quote</h3><p>Heather checks the date and the design. You get one clear quote back.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Confirm your cake</h3><p>Approve the design and the pickup time. Your date is then held for you.</p></div>
+      <div class="step reveal"><div class="num">4</div><h3>Pick up and party</h3><p>Pickup in San Antonio, TX. Full pickup details come with your confirmation.</p></div>
+    </div>
+    <div class="lead-note reveal"><b>Order early.</b> Custom cakes need lead time to bake and decorate well. Popular dates fill first. Send your date as soon as you know it, even if the design is not final yet.</div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote" id="quote">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Get a quote</div>
+      <h2>One form. <em>All the details.</em></h2>
+      <p>This replaces the DM back and forth. Fill it in once. Heather gets everything she needs to price your cake.</p>
+    </div>
+    <div class="quote-grid">
+      <form id="quoteForm" novalidate>
+        <div class="field">
+          <label>Cake style</label>
+          <div class="chips" id="styleChips">
+            <button type="button" class="chip on" data-v="Heart cake">Heart cake</button>
+            <button type="button" class="chip" data-v="Sheet cake">Sheet cake</button>
+            <button type="button" class="chip" data-v="Cupcakes">Cupcakes</button>
+            <button type="button" class="chip" data-v="Cookie cake">Cookie cake</button>
+            <button type="button" class="chip" data-v="Two tier cake">Two tier cake</button>
+            <button type="button" class="chip" data-v="Custom theme cake">Custom theme</button>
+            <button type="button" class="chip" data-v="Not sure yet">Not sure yet</button>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="occasion">Occasion</label>
+            <select id="occasion">
+              <option>Birthday</option><option>Anniversary</option><option>Baby shower</option>
+              <option>Graduation</option><option>Wedding</option><option>Work or school party</option>
+              <option>Just because</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Party date</label>
+            <input type="date" id="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="servings">How many servings? <span class="servings-out" id="servingsOut">About 20 people</span></label>
+          <input type="range" id="servings" min="6" max="100" step="2" value="20">
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="flavour">Flavour <span>(your favourite, or ask for ideas)</span></label>
+            <input type="text" id="flavour" placeholder="e.g. chocolate, or not sure yet">
+          </div>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" placeholder="Your name" autocomplete="name">
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Design notes <span>(colours, theme, words on the cake)</span></label>
+          <textarea id="notes" rows="4" placeholder="Tell us your idea. You can also say you have an inspiration photo to share."></textarea>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Prepare my quote request</button>
+        <div class="form-msg" id="formMsg" role="status"></div>
+      </form>
+      <aside class="summary reveal">
+        <h3>Your cake so far</h3>
+        <p class="sub">Watch your request build as you type. Then copy it and send it in one message.</p>
+        <ul>
+          <li><span>Style</span><b id="sStyle">Heart cake</b></li>
+          <li><span>Occasion</span><b id="sOccasion">Birthday</b></li>
+          <li><span>Party date</span><b id="sDate">Pick a date</b></li>
+          <li><span>Servings</span><b id="sServings">About 20 people</b></li>
+          <li><span>Flavour</span><b id="sFlavour">To decide</b></li>
+          <li><span>Pickup</span><b>San Antonio, TX</b></li>
+        </ul>
+        <button class="btn" type="button" id="copyBtn">Copy my request</button>
+        <a class="btn light" href="https://www.instagram.com/heathermadisoncakes/" target="_blank" rel="noopener">Send it on Instagram</a>
+        <p class="sub" style="margin:0">Custom cakes are priced by size and design. Your quote comes back after Heather checks your date.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <div class="eyebrow">Good to know</div>
+      <h2>Questions, <em>answered fast.</em></h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal"><summary>How much notice do you need?</summary><p>As much as you can give. Custom cakes take time to bake and decorate. Popular weekends fill first. Send your date early to check if it is open.</p></details>
+      <details class="reveal"><summary>How is my price worked out?</summary><p>By size, servings and design detail. That is why custom cakes are quoted one by one. The form above gives Heather what she needs for a clear quote.</p></details>
+      <details class="reveal"><summary>Where do I pick up my cake?</summary><p>Pickup is in San Antonio, TX. The exact pickup details and time are confirmed with your order.</p></details>
+      <details class="reveal"><summary>Can I send an inspiration photo?</summary><p>Yes. Note it in the design box, then share the photo on Instagram. Your cake will be made in Heather's own style, inspired by your idea.</p></details>
+      <details class="reveal"><summary>Can I order cupcakes or a cookie cake too?</summary><p>Yes. Cupcakes and cookie cakes are on the menu. Pick them in the form, or add them to your cake order in the notes.</p></details>
+      <details class="reveal"><summary>Where can I buy cookies and mini cakes?</summary><p>At local pop-ups. Cookies have been $5 and mini cakes $10 at recent events. Follow @heathermadisoncakes on Instagram for the next pop-up date.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap reveal">
+    <div class="eyebrow">San Antonio, TX</div>
+    <h2>Your date could fill up. <em>Ask today.</em></h2>
+    <p>Send your date and your idea now. It takes one minute. Then the cake part is handled.</p>
+    <a class="btn" href="#quote">Start my quote</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">Heather Madison <span style="color:#ffb3c6">Cakes</span></div>
+  <p>Custom cakes and cupcakes. Home bakery in San Antonio, TX (78254).</p>
+  <p style="margin-top:10px">Follow the cakes on Instagram: <a href="https://www.instagram.com/heathermadisoncakes/" target="_blank" rel="noopener">@heathermadisoncakes</a></p>
+  <p class="fine">Demo concept prepared by Imran Ecom for Heather Madison Cakes. Prices for custom cakes are by quote. Pop-up prices shown from event signage.</p>
+</footer>
+
+<script>
+(function(){
+  var style="Heart cake";
+  var $=function(id){return document.getElementById(id)};
+  var dateEl=$("date");
+  dateEl.min=new Date().toISOString().split("T")[0];
+
+  function fmtDate(v){
+    if(!v)return "Pick a date";
+    var d=new Date(v+"T12:00:00");
+    return d.toLocaleDateString("en-US",{weekday:"short",month:"long",day:"numeric",year:"numeric"});
+  }
+  function update(){
+    $("sStyle").textContent=style;
+    $("sOccasion").textContent=$("occasion").value;
+    $("sDate").textContent=fmtDate(dateEl.value);
+    $("sServings").textContent="About "+$("servings").value+" people";
+    $("servingsOut").textContent="About "+$("servings").value+" people";
+    $("sFlavour").textContent=$("flavour").value.trim()||"To decide";
+  }
+  function setStyle(v){
+    style=v;
+    document.querySelectorAll("#styleChips .chip").forEach(function(c){
+      c.classList.toggle("on",c.dataset.v===v);
+    });
+    update();
+  }
+  document.querySelectorAll("#styleChips .chip").forEach(function(c){
+    c.addEventListener("click",function(){setStyle(c.dataset.v)});
+  });
+  document.querySelectorAll(".card[data-style]").forEach(function(card){
+    card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();card.click()}});
+    card.addEventListener("click",function(){
+      setStyle(card.dataset.style);
+      document.getElementById("quote").scrollIntoView({behavior:"smooth"});
+    });
+  });
+  ["occasion","date","servings","flavour"].forEach(function(id){
+    $(id).addEventListener("input",update);
+    $(id).addEventListener("change",update);
+  });
+  function buildMessage(){
+    var lines=[
+      "Hi Heather! I would like a quote please.",
+      "Style: "+style,
+      "Occasion: "+$("occasion").value,
+      "Party date: "+fmtDate(dateEl.value),
+      "Servings: about "+$("servings").value+" people",
+      "Flavour: "+($("flavour").value.trim()||"not sure yet")
+    ];
+    if($("notes").value.trim())lines.push("Design notes: "+$("notes").value.trim());
+    if($("name").value.trim())lines.push("Name: "+$("name").value.trim());
+    lines.push("Pickup in San Antonio works for me. Thank you!");
+    return lines.join("\n");
+  }
+  function showMsg(text){
+    var m=$("formMsg");m.textContent=text;m.classList.add("show");
+  }
+  $("copyBtn").addEventListener("click",function(){
+    var msg=buildMessage();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(function(){
+        showMsg("Copied. Now paste it into an Instagram DM to @heathermadisoncakes. One message, all the details.");
+      },function(){showMsg(msg)});
+    }else{showMsg(msg)}
+  });
+  $("quoteForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!dateEl.value){
+      showMsg("Please pick your party date first. The date is the most important part.");
+      dateEl.focus();return;
+    }
+    showMsg("Your request is ready. In the live website this sends straight to Heather. In this demo, use the copy button and paste it into an Instagram DM.");
+    document.querySelector(".summary").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  update();
+
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
