@@ -135,7 +135,7 @@
   .card.hide{display:none}
 
   /* scent finder: big panel at the top, colour follows the scent */
-  .finder-sec{padding:44px 0 10px}
+  .finder-sec{padding:64px 0 70px}
   .finder{--accent:#e9a13b;--accent-ink:#2d2016;position:relative;overflow:hidden;
     background:linear-gradient(150deg,#4a2c3a,#2d2016 72%);color:#f3e9d5;border-radius:32px;
     padding:64px 60px;transition:background .9s ease}
@@ -281,7 +281,7 @@
     .hero{padding-top:36px}
     .hero-card{left:12px;bottom:16px}
     .hero-badge{right:12px}
-    .finder-sec{padding:30px 0 6px}
+    .finder-sec{padding:44px 0 48px}
     .finder{padding:40px 24px;border-radius:26px}
     .finder-grid{gap:34px}
     .grid{grid-template-columns:repeat(2,1fr);gap:16px}
@@ -475,28 +475,6 @@
 
 <main id="top">
 
-  <!-- SCENT FINDER -->
-  <section id="finder" class="finder-sec">
-    <div class="wrap">
-      <div class="finder reveal reveal-zoom" id="finderPanel">
-        <div class="finder-grid">
-          <div>
-            <p class="eyebrow">Scent finder</p>
-            <h2>Find your scent</h2>
-            <p class="intro">Pick a mood. The panel changes colour. Your matching candle tin appears beside it. Every tin is white with green leaves and a bright round label.</p>
-            <div class="moods" role="group" aria-label="Choose a mood">
-              <button class="mood-btn" data-mood="cosy" aria-pressed="true"><span class="dot" style="background:#e9a13b" aria-hidden="true"></span><span>Cosy evening in<small>Heather and honey</small></span></button>
-              <button class="mood-btn" data-mood="fresh" aria-pressed="false"><span class="dot" style="background:#b7d94e" aria-hidden="true"></span><span>Fresh and uplifting<small>Bergamot and verbena</small></span></button>
-              <button class="mood-btn" data-mood="calm" aria-pressed="false"><span class="dot" style="background:#c9a8e8" aria-hidden="true"></span><span>Calm and sleepy<small>Lavender and lemongrass</small></span></button>
-              <button class="mood-btn" data-mood="coastal" aria-pressed="false"><span class="dot" style="background:#7fc4c9" aria-hidden="true"></span><span>Wild and coastal<small>Seaweed and juniper</small></span></button>
-            </div>
-          </div>
-          <div class="mood-result" id="moodResult" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- HERO -->
   <div class="hero">
     <div class="curtain left" aria-hidden="true"></div>
@@ -538,6 +516,28 @@
     </div>
     <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
   </div>
+
+  <!-- SCENT FINDER -->
+  <section id="finder" class="finder-sec">
+    <div class="wrap">
+      <div class="finder reveal reveal-zoom" id="finderPanel">
+        <div class="finder-grid">
+          <div>
+            <p class="eyebrow">Scent finder</p>
+            <h2>Find your scent</h2>
+            <p class="intro">Pick a mood. The panel changes colour. Your matching candle tin appears beside it. Every tin is white with green leaves and a bright round label.</p>
+            <div class="moods" role="group" aria-label="Choose a mood">
+              <button class="mood-btn" data-mood="cosy" aria-pressed="true"><span class="dot" style="background:#e9a13b" aria-hidden="true"></span><span>Cosy evening in<small>Heather and honey</small></span></button>
+              <button class="mood-btn" data-mood="fresh" aria-pressed="false"><span class="dot" style="background:#b7d94e" aria-hidden="true"></span><span>Fresh and uplifting<small>Bergamot and verbena</small></span></button>
+              <button class="mood-btn" data-mood="calm" aria-pressed="false"><span class="dot" style="background:#c9a8e8" aria-hidden="true"></span><span>Calm and sleepy<small>Lavender and lemongrass</small></span></button>
+              <button class="mood-btn" data-mood="coastal" aria-pressed="false"><span class="dot" style="background:#7fc4c9" aria-hidden="true"></span><span>Wild and coastal<small>Seaweed and juniper</small></span></button>
+            </div>
+          </div>
+          <div class="mood-result" id="moodResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- TRUST -->
   <div class="trust">
