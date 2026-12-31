@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jess Conceptstore | Demo Shop</title><meta name="description" content="Jess Conceptstore demo shop concept by Imran, Shopify store designer.">
+<style>:root{--bg:#faf5ef;--ink:#2e2a33;--acc:#a63d57;--card:#fff;--line:#eadfd2}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit}.banner{background:var(--ink);color:#fff;text-align:center;font:600 12px Arial;padding:8px 14px;letter-spacing:.04em}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:20}
+.logo{font-size:clamp(20px,3vw,30px);font-weight:700}.logo span{color:var(--acc)}
+.links{font:600 13px Arial;display:flex;gap:20px}.links a{text-decoration:none}
+.btn{display:inline-block;background:var(--acc);color:#fff!important;padding:14px 26px;border-radius:999px;font:700 14px Arial;text-decoration:none;border:0;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.18)}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:2px solid var(--ink)}
+.hero{min-height:82vh;display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center;padding:5vh 5vw 8vh;position:relative}
+.eyebrow{font:700 12px Arial;letter-spacing:.28em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(44px,7vw,88px);line-height:.98;margin:16px 0}h1 em{color:var(--acc)}
+.sub{font:400 18px/1.65 Arial;max-width:560px;opacity:.82}.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.trust span{font:700 12px Arial;background:var(--card);border:1px solid var(--line);padding:9px 13px;border-radius:999px}
+.art{background:var(--card);border:1px solid var(--line);border-radius:34px;min-height:480px;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.12)}
+section{padding:80px 5vw}.head{max-width:760px;margin-bottom:36px}h2{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:10px 0}h2 em{color:var(--acc)}
+.head p{font:400 17px/1.6 Arial;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;transition:.3s}.card:hover{transform:translateY(-7px);box-shadow:0 22px 44px rgba(0,0,0,.12)}
+.pic{height:230px;border-radius:20px;display:grid;place-items:center;margin-bottom:18px;overflow:hidden}
+.card h3{font-size:24px;margin-bottom:8px}.card p{font:400 15px/1.55 Arial;opacity:.8}.price{font:800 18px Arial;color:var(--acc);margin-top:14px}
+.tool{background:var(--ink);color:#fff;border-radius:36px;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tool h2{color:#fff}.tool p{font:400 16px/1.6 Arial;opacity:.85}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.chip{font:700 14px Arial;padding:11px 17px;border-radius:999px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}.chip.on{background:var(--acc);border-color:var(--acc)}
+.result{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:26px;font:400 16px/1.6 Arial;min-height:180px}.result b{font-size:24px;font-family:Georgia}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.step{padding:28px;border-top:3px solid var(--acc);background:var(--card);border-radius:0 0 22px 22px}.step b{font-size:42px;color:var(--acc)}.step h3{margin:10px 0}.step p{font:400 15px/1.6 Arial;opacity:.8}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:12px}summary{font-weight:700;font-size:19px;cursor:pointer}details p{font:400 15px/1.6 Arial;margin-top:10px;opacity:.85}
+.final{text-align:center;background:var(--card);border-radius:36px;margin:0 5vw 80px;padding:70px 6vw}
+footer{padding:34px 5vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:600 13px Arial;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}.reveal.in{opacity:1;transform:none}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);font:400 15px Arial;margin:6px 0 14px;background:#fff;color:#222}
+label{font:700 13px Arial}
+@media(max-width:820px){.links{display:none}.hero,.tool{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr}.art{min-height:360px}section{padding:56px 5vw}}
+.curtain{position:fixed;top:0;width:52vw;height:100vh;z-index:60;pointer-events:none;background:repeating-linear-gradient(90deg,#5c1f2e 0 34px,#7a2a3e 34px 58px,#4a1824 58px 86px);box-shadow:inset 0 -60px 80px rgba(0,0,0,.45)}
+.curtain.left{left:0;animation:openL 1.6s .25s cubic-bezier(.7,0,.2,1) forwards}.curtain.right{right:0;animation:openR 1.6s .25s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes openL{to{transform:translateX(-102%)}}@keyframes openR{to{transform:translateX(102%)}}</style></head><body>
+<div class="banner">Free demo concept by Imran, Shopify store designer. Made to show how your shop could look online.</div>
+<nav><div class="logo">Jess <span>Conceptstore</span></div><div class="links"><a href="#shop">Shop</a><a href="#tool">Try it</a><a href="#how">How it works</a><a href="https://www.instagram.com/jess_conceptstore/" target="_blank" rel="noopener">Instagram</a></div></nav>
+<div class="curtain left"></div><div class="curtain right"></div>
+<header class="hero"><div><div class="eyebrow">Maastricht, Netherlands</div><h1>Walk in. <em>Own the room.</em></h1>
+<p class="sub">Women's fashion and jewellery chosen to make getting dressed the easiest part of your day. See the price, pick your size, order in minutes.</p>
+<div class="cta"><a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#tool">Find your fit</a></div>
+<div class="trust"><span>Sets €35</span><span>Blouses €20</span><span>Jewellery to finish the look</span></div></div>
+<div class="art"><svg width="340" height="420" viewBox="0 0 340 420" role="img" aria-label="Fashion illustration of a blouse and jewellery set">
+<circle cx="170" cy="72" r="34" fill="#e8b48f"/><path d="M132 66 q38-52 76 0 q6 44-14 58 q-24-18-48 0 q-20-14-14-58" fill="#3a2a24"/>
+<path d="M112 132 q58-28 116 0 l34 74 -42 16 -8-44 v150 h-84 v-150 l-8 44 -42-16z" fill="#f4e7dc" stroke="#c9a27e" stroke-width="3"/>
+<path d="M128 328 h84 l18 72 h-120z" fill="#2e2a33"/>
+<circle cx="170" cy="168" r="26" fill="none" stroke="#c9962e" stroke-width="5"/><circle cx="170" cy="196" r="9" fill="#c9962e"/>
+<circle cx="128" cy="112" r="7" fill="#c9962e"/><circle cx="212" cy="112" r="7" fill="#c9962e"/></svg></div></header>
+<section id="shop"><div class="head reveal"><div class="eyebrow">New in</div><h2>Pieces you will <em>reach for daily.</em></h2><p>Clear prices on every piece, so there is no need to ask in the comments.</p></div>
+<div class="grid">
+<div class="card reveal"><div class="pic" style="background:#f7efe6"><svg width="190" height="210" viewBox="0 0 190 210"><path d="M60 45 q35-20 70 0 l24 48 -30 12 -6-30 v70 h-56 v-70 l-6 30 -30-12z" fill="#fff" stroke="#c9a27e" stroke-width="3"/><path d="M62 145 h56 l12 42 h-80z" fill="#2e2a33"/></svg></div><h3>Matching Set</h3><p>A complete look in one click. Wear it together or split it across your wardrobe.</p><div class="price">€35</div></div>
+<div class="card reveal"><div class="pic" style="background:#fbf3ec"><svg width="190" height="210" viewBox="0 0 190 210"><path d="M55 40 q40-18 80 0 l26 52 -32 12 -6-32 v86 h-56 v-86 l-6 32 -32-12z" fill="#e9d5c3" stroke="#b98a5e" stroke-width="3"/><circle cx="95" cy="92" r="6" fill="#b98a5e"/><circle cx="95" cy="118" r="6" fill="#b98a5e"/></svg></div><h3>Blouse</h3><p>Soft, flattering and easy to dress up or down, from desk to dinner.</p><div class="price">€20</div></div>
+<div class="card reveal"><div class="pic" style="background:#fdf6e3"><svg width="190" height="210" viewBox="0 0 190 210"><circle cx="95" cy="92" r="46" fill="none" stroke="#c9962e" stroke-width="7"/><circle cx="95" cy="142" r="13" fill="#c9962e"/><circle cx="42" cy="66" r="10" fill="none" stroke="#c9962e" stroke-width="5"/><circle cx="148" cy="66" r="10" fill="none" stroke="#c9962e" stroke-width="5"/></svg></div><h3>Jewellery</h3><p>The finishing touch that makes a simple outfit look intentional.</p><div class="price">Price in shop</div></div>
+</div></section>
+<section id="tool"><div class="tool reveal"><div><div class="eyebrow">Try it live</div><h2>Pick your size and colour</h2><p>This is the moment customers usually message you. In your own shop, they simply tap and check out.</p>
+<div class="chips" id="sizes"></div><div class="chips" id="cols"></div></div><div class="result" id="out"></div></div></section>
+<section id="how"><div class="head reveal"><div class="eyebrow">Simple ordering</div><h2>From feed to <em>front door.</em></h2></div><div class="steps"><div class="step reveal"><b>01</b><h3>Choose your piece</h3><p>Sets, blouses and jewellery with prices shown up front.</p></div><div class="step reveal"><b>02</b><h3>Pick size and colour</h3><p>No comment threads, no waiting to hear what is left.</p></div><div class="step reveal"><b>03</b><h3>Check out in minutes</h3><p>Secure payment online, even late at night after a scroll.</p></div></div></section><section><div class="head reveal"><div class="eyebrow">Good to know</div><h2>Questions, <em>answered.</em></h2></div><details class='reveal'><summary>How much is a set?</summary><p>Sets are €35 and blouses are €20. Jewellery prices are shown in the shop.</p></details><details class='reveal'><summary>Where are you based?</summary><p>Jess Conceptstore is in Maastricht, in the Netherlands.</p></details><details class='reveal'><summary>How do I order?</summary><p>In the full shop you would choose your size and colour and check out online.</p></details></section><div class="final reveal"><div class="eyebrow">Ready when you are</div><h2>Your next favourite outfit is <em>waiting.</em></h2><p class="sub" style="margin:14px auto 26px">This demo shows the idea. Your full shop can have secure checkout, your full range and prices, all in one place.</p><a class="btn" href="https://www.instagram.com/jess_conceptstore/" target="_blank" rel="noopener">Visit Jess Conceptstore on Instagram</a></div>
+<footer><span>Jess Conceptstore</span><span>Demo concept by Imran, Shopify store designer</span><span>@jess_conceptstore</span></footer><script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const sizes=['S','M','L','XL'],cols=['Cream','Black','Soft pink'];let size='M',col=cols[0];
+const sb=document.getElementById('sizes'),cb=document.getElementById('cols'),out=document.getElementById('out');
+function render(){sb.innerHTML=sizes.map(s=>`<button class="chip ${s===size?'on':''}" data-v="${s}">${s}</button>`).join('');
+cb.innerHTML=cols.map(c=>`<button class="chip ${c===col?'on':''}" data-v="${c}">${c}</button>`).join('');
+sb.querySelectorAll('button').forEach(b=>b.onclick=()=>{size=b.dataset.v;render()});
+cb.querySelectorAll('button').forEach(b=>b.onclick=()=>{col=b.dataset.v;render()});
+out.innerHTML=`<b>Matching Set, ${col}, size ${size}</b><br>€35<br>Ready to add to basket. No DM needed, no waiting for a reply.`;}
+render();
+</script></body></html>
